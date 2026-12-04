@@ -1,0 +1,38 @@
+id_fasilitas,nama,id_jurusan,jenis,kategori,stok,kapasitas
+F001,Kamera,J001,Barang,Elektronik,2,0
+F002,Proyektor,J001,Barang,Elektronik,2,0
+F003,HDMI,J001,Barang,Aksesori,5,0
+F004,Ruang RPL,J001,Ruangan,Laboratorium,0,35
+F005,Ruang Laboratorium 1,J001,Ruangan,Laboratorium,0,30
+F006,Sound System,J002,Barang,Elektronik,1,0
+F007,Mikrofon,J002,Barang,Elektronik,3,0
+F008,GIK L1C,J002,Ruangan,Ruang Kegiatan,0,40
+F009,Meja,J003,Barang,Perlengkapan,15,0
+F010,Kursi,J003,Barang,Perlengkapan,50,0
+F011,TV,J003,Barang,Elektronik,2,0
+F012,Ormawa L2 A,J003,Ruangan,Ruang Organisasi,0,35
+F013,Meja,J004,Barang,Perlengkapan,10,0
+F014,Kursi,J004,Barang,Perlengkapan,30,0
+F015,Papan Tulis,J004,Barang,Perlengkapan,2,0
+F016,Ormawa L2 B,J004,Ruangan,Ruang Organisasi,0,30
+F017,Sound System,J005,Barang,Elektronik,1,0
+F018,Mikrofon,J005,Barang,Elektronik,2,0
+F019,Ruang Seminar 1,J005,Ruangan,Ruang Seminar,0,80
+F020,Proyektor,J006,Barang,Elektronik,1,0
+F021,Layar Proyektor,J006,Barang,Perlengkapan,1,0
+F022,Ruang Laboratorium 2,J006,Ruangan,Laboratorium,0,30
+F023,Kamera,J007,Barang,Elektronik,1,0
+F024,Galon,J007,Barang,Perlengkapan,3,0
+F025,Ruang Seminar 2,J007,Ruangan,Ruang Seminar,0,70
+F026,Tangga,J008,Barang,Perlengkapan,2,0
+F027,Pompa Galon,J008,Barang,Perlengkapan,1,0
+F028,GIK L2,J008,Ruangan,Ruang Kegiatan,0,40
+F029,HDMI,J009,Barang,Aksesori,3,0
+F030,TV,J009,Barang,Elektronik,1,0
+F031,MIPAT A,J009,Ruangan,Ruang Kegiatan,0,50
+F032,Proyektor,J010,Barang,Elektronik,2,0
+F033,Mikrofon,J010,Barang,Elektronik,2,0
+F034,MIPAT B,J010,Ruangan,Ruang Kegiatan,0,50
+F035,Kursi,J011,Barang,Perlengkapan,25,0
+F036,Meja,J011,Barang,Perlengkapan,8,0
+F037,Galon,J011,Barang,Perlengkapan,2,0

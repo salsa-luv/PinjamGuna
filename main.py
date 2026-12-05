@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-"""Titik masuk aplikasi desktop PinjamGuna."""
-
 import tkinter as tk
 from tkinter import messagebox
 
@@ -28,7 +25,7 @@ def main():
 
 if __name__ == "__main__":
     main()
-=======
+
 
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -160,7 +157,8 @@ class PinjamGunaApp:
         self.tabel.column("stok", width=100, anchor="center")
 
         self.tabel.pack(fill="both", expand=True)
-
+    
+    # Menampilkan data
     def tampilkan_data(self):
         """Membaca data CSV dan menampilkannya ke tabel."""
 
@@ -189,6 +187,7 @@ class PinjamGunaApp:
         except (ValueError, KeyError):
             messagebox.showerror("Error", "Format data barang tidak valid.")
 
+    # Menambah data barang
     def tambah_barang(self):
         """Menyimpan barang baru ke file CSV."""
 
@@ -248,4 +247,3 @@ if __name__ == "__main__":
     root = tk.Tk()
     app = PinjamGunaApp(root)
     root.mainloop()
->>>>>>> dcc685994adb11c6ce25022d5861dcbefe0eb2ae

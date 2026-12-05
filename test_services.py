@@ -11,6 +11,7 @@ from storage import PenyimpananData
 class TestPinjamGuna(unittest.TestCase):
     """Menguji searching, sorting, fasilitas, dan bentrok jadwal."""
 
+    # Menyiapkan penyimpanan sementara, layanan, data awal, dan data pengguna untuk pengujian.
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.storage = PenyimpananData(self.temp.name)
@@ -28,9 +29,11 @@ class TestPinjamGuna(unittest.TestCase):
             "nama_jurusan": self.nama_jurusan,
         }
 
+    # Menghapus penyimpanan sementara setelah seluruh pengujian selesai.
     def tearDown(self):
         self.temp.cleanup()
 
+    # Menguji fungsi Linear Search untuk mencari fasilitas berdasarkan nama atau kategori.
     def test_linear_search(self):
         hasil = self.service.cari_data(
             self.service.ambil_fasilitas(),
@@ -42,6 +45,7 @@ class TestPinjamGuna(unittest.TestCase):
         self.assertEqual(len(hasil), 1)
         self.assertEqual(hasil[0]["nama"], "Tangga")
 
+    # Menguji fungsi Merge Sort untuk memastikan data fasilitas terurut berdasarkan nama.
     def test_merge_sort(self):
         data = self.service.ambil_fasilitas()
         hasil = self.service.urutkan_data(data, "nama")
@@ -53,6 +57,7 @@ class TestPinjamGuna(unittest.TestCase):
             sorted(nama, key=str.casefold)
         )
 
+    # Menguji proses penambahan fasilitas baru dan memastikan data tersimpan dengan benar.
     def test_tambah_fasilitas(self):
         hasil = self.service.tambah_fasilitas(
             nama="Laptop",
@@ -66,6 +71,7 @@ class TestPinjamGuna(unittest.TestCase):
         self.assertEqual(hasil["nama"], "Laptop")
         self.assertEqual(hasil["stok"], 3)
 
+    # Menguji apakah peminjaman barang mengurangi jumlah ketersediaan stok.
     def test_peminjaman_mengurangi_ketersediaan_barang(self):
         fasilitas = next(
             item for item in self.service.ambil_fasilitas()
@@ -100,6 +106,7 @@ class TestPinjamGuna(unittest.TestCase):
 
         self.assertEqual(tersedia_awal - tersedia_akhir, 2)
 
+    # Menguji agar ruangan tidak dapat dipesan pada jadwal yang bertabrakan.
     def test_ruangan_tidak_boleh_dipesan_bersamaan(self):
         self.service.buat_peminjaman(
             self.user,
@@ -124,5 +131,6 @@ class TestPinjamGuna(unittest.TestCase):
                 jumlah="15",
             )
 
+# Menjalankan seluruh unit test ketika file dieksekusi secara langsung.
 if __name__ == "__main__":
     unittest.main()

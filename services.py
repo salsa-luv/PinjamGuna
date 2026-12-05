@@ -15,26 +15,31 @@ TUJUAN_PEMINJAMAN = [
 
 STATUS_AKTIF = ("Menunggu Persetujuan", "Disetujui")
 
-
+# Mengatur proses fasilitas dan peminjaman yang dipakai oleh UI
 class LayananPinjamGuna:
-    """Mengatur proses fasilitas dan peminjaman yang dipakai oleh UI."""
-
+    
+    # Menginisialisasi layanan ddengan menghubungkan objek penyimpanan data
     def __init__(self, penyimpanan):
         self.penyimpanan = penyimpanan
 
+    # Mengambil seluruh data jurusan atau unit dari penyimpanan
     def ambil_jurusan(self):
         return self.penyimpanan.baca_jurusan()
 
+    # Mengambil seluruh data fasilitas yang tersedia
     def ambil_fasilitas(self):
         return self.penyimpanan.baca_fasilitas()
 
+    # Mengambil seluruh data transaksi peminjaman
     def ambil_peminjaman(self):
         return self.penyimpanan.baca_peminjaman()
 
+    # Menghitung jumlah total dari beberapa nilai menggunakan *args
     def hitung_total(self, *angka):
         """Menghitung total nilai dengan *args."""
         return sum(angka)
 
+    # Memeriksa dan menyiapkan data awal jurusan serta fasilitas PinjamGuna
     def siapkan_data_awal(self):
         """Menyiapkan data awal PinjamGuna."""
 
@@ -85,6 +90,7 @@ class LayananPinjamGuna:
             # Masukkan fasilitas baru
             self.tambahkan_data_contoh()
 
+    # Menghasilkan ID baru berdasarkan nomor ID terbesar yang sudah tersedia
     def _id_baru(self, prefix, data, kolom):
         """Membuat ID berikutnya dengan memeriksa nomor ID terbesar."""
         nomor_terbesar = 0
@@ -94,6 +100,7 @@ class LayananPinjamGuna:
                 nomor_terbesar = max(nomor_terbesar, int(nilai[len(prefix):]))
         return f"{prefix}{nomor_terbesar + 1:03d}"
 
+    # Menambahkan jurusan baru setelah memvalidasi nama dan mencegah duplikasi
     def tambah_jurusan(self, nama_jurusan):
         nama = str(nama_jurusan).strip()
         if not nama:
@@ -105,7 +112,7 @@ class LayananPinjamGuna:
         self.penyimpanan.tambah_jurusan(hasil)
         return hasil
 
-
+    # Mengisi data awal unit, organisasi, dan fasilitas tanpa membuat data duplikat
     def tambahkan_data_contoh(self):
         """Menambahkan data unit dan fasilitas contoh tanpa menggandakan data."""
 
@@ -222,7 +229,7 @@ class LayananPinjamGuna:
             ("Anemon", "Galon", "Barang", "Perlengkapan", 2, 0),
         ]
 
-        # 3. Tambahkan fasilitas yang belum tersedia
+        # Tambahkan fasilitas yang belum tersedia
         for unit, nama, jenis, kategori, stok, kapasitas in daftar_fasilitas:
 
             id_jurusan = lookup_jurusan.get(unit.casefold())
@@ -250,8 +257,10 @@ class LayananPinjamGuna:
                     stok=stok,
                     kapasitas=kapasitas,
                 )
+
+    # Menambahkan fasilitas dengan parameter fleksibel **kwargs
     def tambah_fasilitas(self, **kwargs):
-        """Menambahkan fasilitas dengan parameter fleksibel **kwargs."""
+        
         nama = str(kwargs.get("nama", "")).strip()
         id_jurusan = str(kwargs.get("id_jurusan", "")).strip()
         jenis = str(kwargs.get("jenis", "")).strip()
@@ -292,6 +301,7 @@ class LayananPinjamGuna:
         self.penyimpanan.tambah_fasilitas(obj.to_dict())
         return obj.to_dict()
 
+    # Mengubah informasi fasilitas setelah memeriksa keberadaan dan jadwal peminjaman aktif
     def ubah_fasilitas(self, id_fasilitas, **kwargs):
         daftar = self.ambil_fasilitas()
         aktif = [b for b in self.ambil_peminjaman() if b["id_fasilitas"] == id_fasilitas and b["status"] in STATUS_AKTIF]
@@ -336,6 +346,7 @@ class LayananPinjamGuna:
                        "kategori": kategori, "stok": str(stok), "kapasitas": str(kapasitas)})
         self.penyimpanan.simpan_fasilitas(daftar)
 
+    # Menghapus fasilitas jika tidak memiliki peminjaman aktif atau menunggu persetujuan
     def hapus_fasilitas(self, id_fasilitas):
         for booking in self.ambil_peminjaman():
             if booking["id_fasilitas"] == id_fasilitas and booking["status"] in STATUS_AKTIF:
@@ -346,10 +357,12 @@ class LayananPinjamGuna:
             raise ValueError("Fasilitas tidak ditemukan.")
         self.penyimpanan.simpan_fasilitas(hasil)
 
+    # Menampilkan fasilitas berdasarkan ID jurusan dan jenis fasilitas yang dipilih
     def fasilitas_anggota(self, id_jurusan, jenis):
         return [item for item in self.ambil_fasilitas()
                 if item["id_jurusan"] == id_jurusan and item["jenis"] == jenis]
 
+    # Mencari data menggunakan Linear Search berdasarkan kata kunci pada kolom tertentu
     def cari_data(self, data, kata_kunci, *kolom):
         """Linear Search untuk mencari kata kunci pada kolom yang dipilih."""
         kata_kunci = str(kata_kunci).strip().casefold()
@@ -361,6 +374,7 @@ class LayananPinjamGuna:
                 hasil.append(item)
         return hasil
 
+    # Mengurutkan data menggunakan Merge Sort berdasarkan kolom dengan bantuan lambda
     def urutkan_data(self, data, kolom, descending=False):
         """Merge Sort dengan lambda sebagai fungsi penentu nilai pembanding."""
         if kolom in ("stok", "kapasitas", "jumlah"):
@@ -368,6 +382,7 @@ class LayananPinjamGuna:
         else:
             key_data = lambda item: str(item.get(kolom, "")).casefold()
 
+        # Membagi data menjadi bagian kecil, mengurutkan, lalu menggabungkannya kembali
         def merge_sort(daftar):
             if len(daftar) <= 1:
                 return daftar
@@ -392,13 +407,14 @@ class LayananPinjamGuna:
             hasil.reverse()
         return hasil
 
+    # Mengubah format waktu HH:MM menjadi satuan menit untuk perhitungan jadwal
     @staticmethod
     def _menit(jam):
         nilai = datetime.strptime(jam, "%H:%M")
         return nilai.hour * 60 + nilai.minute
 
+    # Menghitung stok yang belum dipesan pada seluruh rentang waktu pilihan
     def stok_tersedia(self, fasilitas, tanggal, jam_mulai, jam_selesai):
-        """Menghitung stok yang belum dipesan pada seluruh rentang waktu pilihan."""
         if fasilitas["jenis"] == "Ruangan":
             bertabrakan = any(
                 item["id_fasilitas"] == fasilitas["id_fasilitas"]
@@ -439,6 +455,7 @@ class LayananPinjamGuna:
             maksimum = max(maksimum, terpakai)
         return max(0, stok - maksimum)
 
+    # Membuat pengajuan peminjaman setelah memvalidasi pengguna, fasilitas, tanggal, waktu, dan jumlah
     def buat_peminjaman(self, pengguna, **kwargs):
         nama = str(pengguna.get("nama", "")).strip()
         id_jurusan = str(pengguna.get("id_jurusan", "")).strip()
@@ -503,6 +520,7 @@ class LayananPinjamGuna:
         self.penyimpanan.tambah_peminjaman(obj.to_dict())
         return obj.to_dict()
 
+    # Memperbarui status pengajuan peminjaman menjadi Disetujui atau Ditolak
     def ubah_status_peminjaman(self, id_peminjaman, status_baru):
         if status_baru not in ("Disetujui", "Ditolak"):
             raise ValueError("Status hanya dapat diubah menjadi Disetujui atau Ditolak.")
@@ -515,6 +533,7 @@ class LayananPinjamGuna:
         transaksi["status"] = status_baru
         self.penyimpanan.simpan_peminjaman(daftar)
 
+    # Menghitung dan mengembalikan ringkasan jumlah fasilitas, stok, serta transaksi peminjaman
     def ringkasan(self):
         fasilitas = self.ambil_fasilitas()
         booking = self.ambil_peminjaman()

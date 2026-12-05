@@ -22,6 +22,7 @@ class PinjamGunaApp:
     RED = "#B64B45"
     AMBER = "#A66D16"
 
+    # Menginisialisasi aplikasi, mengatur jendela utama, dan menampilkan dashboard.
     def __init__(self, root, layanan):
         self.root = root
         self.layanan = layanan
@@ -51,6 +52,7 @@ class PinjamGunaApp:
 
     # ------------------------- STYLE & SHELL -------------------------
 
+    # Mengatur tema, warna, dan tampilan komponen antarmuka aplikasi.
     def _atur_style(self):
         style = ttk.Style()
         style.theme_use("clam")
@@ -70,6 +72,7 @@ class PinjamGunaApp:
         style.configure("TNotebook.Tab", padding=(13, 8),
                         font=("Segoe UI", 9, "bold"))
 
+    # Membuat kerangka utama aplikasi yang terdiri dari sidebar dan area konten.
     def _buat_shell(self):
         self.sidebar = tk.Frame(self.root, bg=self.NAVY, width=220)
         self.sidebar.pack(side="left", fill="y")
@@ -109,6 +112,7 @@ class PinjamGunaApp:
         self.page_member = tk.Frame(self.content, bg=self.BG)
         self.page_admin = tk.Frame(self.content, bg=self.BG)
 
+    # Menampilkan halaman Dashboard Anggota atau Dashboard Admin sesuai pilihan.
     def tampilkan_halaman(self, halaman):
         self.page_member.pack_forget()
         self.page_admin.pack_forget()
@@ -122,6 +126,7 @@ class PinjamGunaApp:
             self.nav_anggota.configure(bg=self.NAVY, fg="#D5E3DB")
         self._perbarui_semua()
 
+    # Membuat judul halaman beserta deskripsi singkat.
     def _judul_halaman(self, parent, judul, deskripsi):
         area = tk.Frame(parent, bg=self.BG)
         area.pack(fill="x", padx=28, pady=(24, 15))
@@ -130,12 +135,14 @@ class PinjamGunaApp:
         tk.Label(area, text=deskripsi, bg=self.BG, fg=self.MUTED,
                  font=("Segoe UI", 9)).pack(anchor="w", pady=(4, 0))
 
+    # Membuat panel atau wadah dengan tampilan latar putih.
     def _panel(self, parent):
         frame = tk.Frame(parent, bg=self.WHITE,
                          highlightbackground=self.BORDER,
                          highlightthickness=1)
         return frame
 
+    # Membuat tabel untuk menampilkan data beserta scrollbar vertikal dan horizontal.
     def _buat_tabel(self, parent, kolom, tinggi=8):
         wrap = tk.Frame(parent, bg=self.WHITE)
         wrap.pack(fill="both", expand=True, padx=12, pady=10)
@@ -186,6 +193,7 @@ class PinjamGunaApp:
 
         return tree
 
+    # Mengisi tabel dengan data dan kolom yang telah ditentukan.
     def _isi_tabel(self, tree, data, kolom):
         tree.delete(*tree.get_children())
         for item in data:
@@ -193,7 +201,7 @@ class PinjamGunaApp:
 
     # ------------------------- DASHBOARD ANGGOTA -------------------------
 
-    
+    # Membuat halaman Dashboard Anggota yang berisi form dan riwayat peminjaman.
     def _buat_halaman_anggota(self):
         self._judul_halaman(
             self.page_member, "Dashboard Anggota",
@@ -324,6 +332,7 @@ class PinjamGunaApp:
             lambda: self.member_pane.sash_place(0, 0, 430)
         )
 
+    # Membuat komponen input teks untuk mengisi data pada form.
     def _field(self, parent, label, variable, row, col):
         box = tk.Frame(parent, bg=self.WHITE)
         box.grid(row=row, column=col, sticky="ew", padx=16, pady=3)
@@ -332,6 +341,7 @@ class PinjamGunaApp:
                  font=("Segoe UI", 8, "bold")).pack(anchor="w", pady=(0, 3))
         ttk.Entry(box, textvariable=variable).pack(fill="x")
 
+    # Membuat komponen pilihan atau Combobox pada form.
     def _combo_field(self, parent, label, variable, values, row, col,
                      callback=None, span=1):
         box = tk.Frame(parent, bg=self.WHITE)
@@ -347,12 +357,15 @@ class PinjamGunaApp:
             combo.bind("<<ComboboxSelected>>", lambda event: callback())
         return combo
 
+    # Memperbarui pilihan fasilitas ketika jurusan anggota berubah.
     def _ubah_jurusan_anggota(self):
         self._perbarui_pilihan_fasilitas()
 
+    # Memperbarui pilihan fasilitas ketika jenis fasilitas berubah.
     def _ubah_jenis_anggota(self):
         self._perbarui_pilihan_fasilitas()
 
+    # Menampilkan daftar fasilitas berdasarkan jurusan dan jenis yang dipilih anggota.
     def _perbarui_pilihan_fasilitas(self):
         jurusan = self._nama_ke_id_jurusan(self.m_jurusan.get())
         data = self.layanan.fasilitas_anggota(jurusan, self.m_jenis.get()) if jurusan else []
@@ -362,6 +375,7 @@ class PinjamGunaApp:
         self.m_fasilitas.set(values[0] if values else "")
         self._tampilkan_ketersediaan()
 
+    # Menampilkan informasi ketersediaan fasilitas berdasarkan jadwal peminjaman.
     def _tampilkan_ketersediaan(self):
         fasilitas = self.member_facility_lookup.get(self.m_fasilitas.get())
         if not fasilitas:
@@ -378,6 +392,7 @@ class PinjamGunaApp:
         except ValueError:
             self.ketersediaan_label.configure(text="Isi tanggal dan jam dengan format yang benar.")
 
+    # Memproses pengajuan peminjaman dari anggota dan menampilkan hasilnya.
     def _ajukan_peminjaman(self):
         try:
             jurusan_id = self._nama_ke_id_jurusan(self.m_jurusan.get())
@@ -397,6 +412,7 @@ class PinjamGunaApp:
 
     # ------------------------- DASHBOARD ADMIN -------------------------
 
+    # Membuat halaman Dashboard Admin beserta tab ringkasan, fasilitas, dan pengajuan.
     def _buat_halaman_admin(self):
         self._judul_halaman(
             self.page_admin, "Dashboard Admin",
@@ -415,6 +431,7 @@ class PinjamGunaApp:
         self._buat_tab_fasilitas()
         self._buat_tab_pengajuan()
 
+    # Membuat tab ringkasan yang menampilkan statistik dan pengajuan terbaru.
     def _buat_tab_ringkasan(self):
         self.summary_frame = tk.Frame(self.tab_ringkasan, bg=self.BG)
         self.summary_frame.pack(fill="x", padx=8, pady=12)
@@ -449,6 +466,7 @@ class PinjamGunaApp:
                 ("status", "Status", 160)]
         self.summary_tree = self._buat_tabel(panel, cols, 9)
 
+    # Membuat tab untuk menambah, mengubah, menghapus, mencari, dan mengurutkan fasilitas.
     def _buat_tab_fasilitas(self):
         form = self._panel(self.tab_fasilitas)
         form.pack(fill="x", padx=8, pady=10)
@@ -503,6 +521,7 @@ class PinjamGunaApp:
         self.facility_tree = self._buat_tabel(panel, cols, 8)
         self.facility_tree.bind("<<TreeviewSelect>>", self._pilih_fasilitas)
 
+    # Membuat tab untuk menampilkan daftar pengajuan peminjaman.
     def _buat_tab_pengajuan(self):
         panel = self._panel(self.tab_pengajuan)
         panel.pack(fill="both", expand=True, padx=8, pady=10)
@@ -525,6 +544,7 @@ class PinjamGunaApp:
         self._tombol(buttons, "Tolak", lambda: self._ubah_status("Ditolak"),
                      warna=self.RED)
 
+    # Membuat tombol dengan teks, perintah, dan warna yang dapat disesuaikan.
     def _tombol(self, parent, teks, perintah, warna=None):
         tk.Button(parent, text=teks, command=perintah,
                   bg=warna or self.GREEN, fg=self.WHITE,
@@ -534,6 +554,7 @@ class PinjamGunaApp:
 
     # ------------------------- AKSI ADMIN -------------------------
 
+    # Mengatur nilai stok atau kapasitas berdasarkan jenis fasilitas yang dipilih.
     def _ubah_jenis_admin(self):
         if self.a_jenis.get() == "Barang":
             self.a_stok.set("1")
@@ -542,6 +563,7 @@ class PinjamGunaApp:
             self.a_stok.set("0")
             self.a_kapasitas.set("1")
 
+    # Memproses penambahan fasilitas baru melalui form admin.
     def _tambah_fasilitas(self):
         try:
             jurusan_id = self._nama_ke_id_jurusan(self.a_jurusan.get())
@@ -555,6 +577,7 @@ class PinjamGunaApp:
         except ValueError as error:
             messagebox.showerror("Gagal menambah fasilitas", str(error))
 
+    # Memproses perubahan data fasilitas yang telah dipilih dari tabel.
     def _ubah_fasilitas(self):
         if not self.selected_facility_id:
             messagebox.showwarning("Pilih fasilitas", "Pilih fasilitas dari tabel terlebih dahulu.")
@@ -571,6 +594,7 @@ class PinjamGunaApp:
         except ValueError as error:
             messagebox.showerror("Gagal mengubah fasilitas", str(error))
 
+    # Menghapus fasilitas yang telah dipilih setelah mendapat konfirmasi admin.
     def _hapus_fasilitas(self):
         if not self.selected_facility_id:
             messagebox.showwarning("Pilih fasilitas", "Pilih fasilitas dari tabel terlebih dahulu.")
@@ -585,6 +609,7 @@ class PinjamGunaApp:
         except ValueError as error:
             messagebox.showerror("Gagal menghapus fasilitas", str(error))
 
+    # Mengambil data fasilitas dari tabel dan menampilkannya pada form admin.
     def _pilih_fasilitas(self, _event=None):
         pilihan = self.facility_tree.selection()
         if not pilihan:
@@ -602,6 +627,7 @@ class PinjamGunaApp:
         self.a_stok.set(data["stok"])
         self.a_kapasitas.set(data["kapasitas"])
 
+    # Mengosongkan form admin dan mengatur kembali nilai input ke kondisi awal.
     def _bersihkan_form_admin(self):
         self.selected_facility_id = None
         self.a_nama.set("")
@@ -613,6 +639,7 @@ class PinjamGunaApp:
             for item in self.facility_tree.selection():
                 self.facility_tree.selection_remove(item)
 
+    # Memproses perubahan status pengajuan peminjaman oleh admin.
     def _ubah_status(self, status):
         pilihan = self.booking_tree.selection()
         if not pilihan:
@@ -628,14 +655,17 @@ class PinjamGunaApp:
 
     # ------------------------- REFRESH DATA -------------------------
 
+    # Mengubah nama jurusan menjadi ID jurusan berdasarkan data penyimpanan.
     def _nama_ke_id_jurusan(self, nama):
         return next((x["id_jurusan"] for x in self.layanan.ambil_jurusan()
                      if x["nama_jurusan"] == nama), "")
 
+    # Mengubah ID jurusan menjadi nama jurusan berdasarkan data penyimpanan.
     def _id_ke_nama_jurusan(self, identitas):
         return next((x["nama_jurusan"] for x in self.layanan.ambil_jurusan()
                      if x["id_jurusan"] == identitas), "")
 
+    # Memperbarui seluruh tampilan data pada Dashboard Anggota dan Dashboard Admin.
     def _perbarui_semua(self):
         if not hasattr(self, "page_member"):
             return
@@ -671,6 +701,7 @@ class PinjamGunaApp:
             for key, label in self.summary_labels.items():
                 label.configure(text=str(ringkasan.get(key, 0)))
 
+    # Memuat data fasilitas ke tabel admin setelah proses pencarian dan pengurutan.
     def _muat_tabel_fasilitas(self):
         if not hasattr(self, "facility_tree"):
             return

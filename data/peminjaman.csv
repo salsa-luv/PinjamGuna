@@ -1,4 +1,5 @@
 id_peminjaman,nama_peminjam,id_jurusan,nama_jurusan,id_fasilitas,nama_fasilitas,jenis,tujuan,jumlah,tanggal,jam_mulai,jam_selesai,status
 P001,Salsabila,J003,BEM FMIPA,F011,TV,Barang,Rapat koordinasi,1,2026-12-04,09:00,11:00,Disetujui
 P002,Salsa,J001,Jurusan Ilmu Komputer,F005,Ruang Laboratorium 1,Ruangan,Kegiatan organisasi,1,2026-12-05,07:00,11:00,Ditolak
-P003,Isni Abrianti,J002,Dekan FMIPA,F008,GIK L1C,Ruangan,Kegiatan kemahasiswaan,30,2026-12-13,07:00,17:00,Menunggu Persetujuan
+P003,Isni Abrianti,J002,Dekan FMIPA,F008,GIK L1C,Ruangan,Kegiatan kemahasiswaan,30,2026-12-13,07:00,17:00,Disetujui
+P004,Salsa,J004,DPM FMIPA,F013,Meja,Barang,Kegiatan organisasi,3,2026-12-07,09:00,11:00,Ditolak
